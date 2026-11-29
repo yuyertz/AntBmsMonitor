@@ -53,8 +53,10 @@ class MainActivity : AppCompatActivity() {
         loadSettings()
         observeFlows()
 
-        BmsBleService.start(this)
         requestAllPermissions()
+        if (PermissionHelper.hasBluetoothPermissions(this)) {
+            BmsBleService.start(this)
+        }
     }
 
     override fun onResume() {
