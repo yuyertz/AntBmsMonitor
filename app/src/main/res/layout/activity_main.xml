@@ -106,34 +106,37 @@
             android:text="悬浮窗与设置" android:textColor="@color/accent_cyan"
             android:textStyle="bold" android:textSize="16sp" android:layout_marginTop="12dp" />
 
-        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
             android:paddingVertical="4dp">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:text="开启悬浮窗" android:textColor="@color/white" />
-            <Switch android:id="@+id/switchOverlay" />
+            <Switch android:id="@+id/switchOverlay" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         </LinearLayout>
 
-        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
             android:paddingVertical="4dp">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:text="连接成功后自动开启悬浮窗" android:textColor="@color/white" />
-            <Switch android:id="@+id/switchAutoOpen" />
+            <Switch android:id="@+id/switchAutoOpen" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         </LinearLayout>
 
-        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
             android:paddingVertical="4dp">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:text="模拟数据（Mock Mode）" android:textColor="@color/white" />
-            <Switch android:id="@+id/switchMock" />
+            <Switch android:id="@+id/switchMock" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         </LinearLayout>
 
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="刷新频率" android:textColor="@color/white" android:layout_marginTop="8dp" />
-        <RadioGroup android:id="@+id/rgRefresh" android:orientation="horizontal"
-            android:layout_marginTop="4dp">
-            <RadioButton android:id="@+id/rb05" android:text="0.5s" />
-            <RadioButton android:id="@+id/rb1" android:text="1s" />
-            <RadioButton android:id="@+id/rb2" android:text="2s" />
+        <RadioGroup android:id="@+id/rgRefresh" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="4dp">
+            <RadioButton android:id="@+id/rb05" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.5s" />
+            <RadioButton android:id="@+id/rb1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1s" />
+            <RadioButton android:id="@+id/rb2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2s" />
         </RadioGroup>
 
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
