@@ -295,8 +295,9 @@ class FloatingWindowManager private constructor(private val context: Context) {
         return if (list.isEmpty()) "正常" else list.joinToString(" ")
     }
 
-    private fun setText(v: View, id: Int, text: String) =
+    private fun setText(v: View, id: Int, text: String) {
         v.findViewById<TextView>(id)?.text = text
+    }
 
     private fun colorOf(v: View, id: Int, c: Int) =
         v.findViewById<TextView>(id)?.setTextColor(c)
