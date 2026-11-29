@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">蚂蚁BMS监控</string>
+    <string name="channel_bt_name">蓝牙连接</string>
+    <string name="channel_bt_desc">前台蓝牙保活服务通知</string>
+    <string name="notif_connecting">正在连接保护板…</string>
+    <string name="notif_connected">已连接 %1$s</string>
+    <string name="notif_disconnected">未连接，等待重连…</string>
+</resources>

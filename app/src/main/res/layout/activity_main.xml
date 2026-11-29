@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <View android:id="@+id/dotConnection" android:layout_width="12dp"
+                android:layout_height="12dp" android:background="@drawable/dot"
+                android:layout_marginEnd="8dp" />
+            <TextView android:id="@+id/tvConnectionStatus" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="空闲" android:textColor="@color/white" android:textSize="16sp" />
+            <Button android:id="@+id/btnScan" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="扫描设备" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvConnectedDevice" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="未连接设备"
+            android:textColor="@color/gray_text" android:textSize="12sp"
+            android:layout_marginTop="4dp" android:layout_marginBottom="8dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDevices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:background="#1AFFFFFF" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="实时数据" android:textColor="@color/accent_cyan"
+            android:textStyle="bold" android:textSize="16sp" android:layout_marginTop="12dp" />
+
+        <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="3" android:layout_marginTop="8dp">
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="总电压" />
+                <TextView android:id="@+id/tvVoltage" style="@style/OverlayBigValue" android:text="--.-V" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="电流" />
+                <TextView android:id="@+id/tvCurrent" style="@style/OverlayValue" android:text="0.0A" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="功率" />
+                <TextView android:id="@+id/tvPower" style="@style/OverlayValue" android:text="--W" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="电量" />
+                <TextView android:id="@+id/tvSoc" style="@style/OverlayValue" android:text="--%" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="容量" />
+                <TextView android:id="@+id/tvCapacity" style="@style/OverlayValue" android:text="--Ah" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="压差" />
+                <TextView android:id="@+id/tvDiff" style="@style/OverlayValue" android:text="--mV" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="最高单体" />
+                <TextView android:id="@+id/tvMaxCell" style="@style/OverlayValue" android:text="--V" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="最低单体" />
+                <TextView android:id="@+id/tvMinCell" style="@style/OverlayValue" android:text="--V" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="MOS温度" />
+                <TextView android:id="@+id/tvMosTemp" style="@style/OverlayValue" android:text="--℃" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="电池温度" />
+                <TextView android:id="@+id/tvBatTemp" style="@style/OverlayValue" android:text="--℃" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="MOS" />
+                <TextView android:id="@+id/tvMosStatus" style="@style/OverlayValue" android:text="--" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:padding="4dp">
+                <TextView style="@style/OverlayLabel" android:text="告警" />
+                <TextView android:id="@+id/tvAlarm" style="@style/OverlayValue" android:text="正常" />
+            </LinearLayout>
+        </GridLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="单体电芯电压" android:textColor="@color/accent_cyan"
+            android:textStyle="bold" android:textSize="16sp" android:layout_marginTop="12dp" />
+        <com.example.antbms.ui.CellChartView
+            android:id="@+id/cellChart"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="8dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="悬浮窗与设置" android:textColor="@color/accent_cyan"
+            android:textStyle="bold" android:textSize="16sp" android:layout_marginTop="12dp" />
+
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingVertical="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="开启悬浮窗" android:textColor="@color/white" />
+            <Switch android:id="@+id/switchOverlay" />
+        </LinearLayout>
+
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingVertical="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="连接成功后自动开启悬浮窗" android:textColor="@color/white" />
+            <Switch android:id="@+id/switchAutoOpen" />
+        </LinearLayout>
+
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingVertical="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="模拟数据（Mock Mode）" android:textColor="@color/white" />
+            <Switch android:id="@+id/switchMock" />
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="刷新频率" android:textColor="@color/white" android:layout_marginTop="8dp" />
+        <RadioGroup android:id="@+id/rgRefresh" android:orientation="horizontal"
+            android:layout_marginTop="4dp">
+            <RadioButton android:id="@+id/rb05" android:text="0.5s" />
+            <RadioButton android:id="@+id/rb1" android:text="1s" />
+            <RadioButton android:id="@+id/rb2" android:text="2s" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="悬浮窗透明度" android:textColor="@color/white" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekOpacity" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:min="40" android:max="255" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="悬浮窗字体大小" android:textColor="@color/white" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekFont" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:min="70" android:max="180" />
+    </LinearLayout>
+</ScrollView>
